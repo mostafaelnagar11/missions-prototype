@@ -81,7 +81,7 @@ function wire(id) {
     (first ? found.slice(0, 1) : found).forEach(e => link(e, to));
   }
   $$('[data-c="Button"][data-v*="Disabled"]', screen).forEach(e => { e.setAttribute("role", "button"); e.setAttribute("aria-disabled", "true"); });
-  boxes(); switches(); choices(id); fields(id);
+  boxes(); switches(); choices(id); fields(id); dock();
   if (document.body.classList.contains("sheet")) return $$('[data-n="Sidebar"],[data-n="Main"]', screen).forEach(e => e.inert = true);
   $$('[data-n="Breadcrumb"] [data-t]', screen).slice(0, -1).forEach(e => CRUMBS[text(e)] && link(e, CRUMBS[text(e)]));
   $$('[data-n="Sidebar"] [data-t]', screen).filter(e => text(e) === "Missions").forEach(e => link(e.parentElement.parentElement, "1.1"));
@@ -160,6 +160,16 @@ function fields(id) {
     input.addEventListener("keydown", e => { if (e.key === "Enter") go(to); });
     const send = $("svg", box); if (send) { link(send, to); send.setAttribute("aria-label", "Send"); }
   });
+}
+
+/* In a side panel the message box stays put above the footer; the rest scrolls */
+function dock() {
+  const box = $('[data-n="Sheet"]>div:nth-child(2)>[data-c="Input"]', screen);
+  if (!box) return;
+  const bar = document.createElement("div");
+  bar.className = "dock";
+  box.parentElement.after(bar);
+  bar.append(box);
 }
 
 /* ---------- top bar ---------- */
