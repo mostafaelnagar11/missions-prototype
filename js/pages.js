@@ -4,10 +4,10 @@ const FAMILY = {
   "1.1": "start", "2.1": "brief", "2.2": "brief", "2.3": "brief", "2.4": "brief", "2.6": "brief", "2.7": "brief",
   "3.3": "check", "3.4": "check", "3.5": "check", "3.6": "check",
   "4.3": "queue", "4.4": "queue", "4.5": "queue", "4.6": "queue", "4.7": "queue", "4.8": "queue",
-  "5.2": "results", "5.3a": "results", "5.3b": "results", "5.3c": "results",
+  "4.12": "run", "5.2": "results", "5.3a": "results", "5.3b": "results", "5.3c": "results",
 };
-/* Pages that get taller as something opens */
-const GROWS = ["brief", "check", "results"];
+/* Pages as tall as what is on them */
+const GROWS = ["brief", "check", "run", "results"];
 
 /* ---------- what has been done so far ---------- */
 const fresh = () => ({
@@ -327,6 +327,11 @@ function buildRuns() {
 function buildRun() {
   const root = draw("4.12");
   counts(root);
+  /* The message box stays at the bottom of the window; what has happened scrolls behind it */
+  const holder = document.createElement("div"), box = $('[data-n="Main"]>[data-n="Body"]', root).lastElementChild;
+  holder.className = "composer";
+  box.replaceWith(holder);
+  holder.append(box);
   if (S.queue.done.includes("maya")) {
     const card = $('[data-c="Email card"]', root).parentElement.parentElement, head = $('[data-n="Header"]', root);
     card.remove();

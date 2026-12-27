@@ -31,6 +31,8 @@ body.clean .bar{display:none}
 [data-n="Overlay"]{left:0!important;right:0;width:auto!important}
 [data-n="Sheet"]{left:auto!important;right:0}
 [data-n="Sheet"]>div:nth-child(2){overflow-y:auto!important}
+.composer{flex:none;align-self:stretch;display:flex;flex-direction:column;position:sticky;bottom:0;z-index:2;margin-top:auto;padding-bottom:16px;background:var(--surface-default)}
+[data-n="Body"]:has(>.composer){padding-bottom:0}
 .dock{flex:none;align-self:stretch;display:flex;flex-direction:column;padding:16px;background:var(--surface-default);border-top:1px solid var(--border-default)}
 
 .in{animation:slide .22s cubic-bezier(.2,.8,.3,1)}
