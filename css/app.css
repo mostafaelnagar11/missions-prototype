@@ -1,7 +1,9 @@
 /* The prototype around the screens: top bar, scaling, what stays in view, on/off states */
 :root{--bar:40px;--top:40px;--vh:860px;--wide:1440px;--z:1}
 body{background:var(--surface-default);padding-top:var(--bar)}
-body.board,body.mail{background:var(--surface-muted)}
+body.mail{background:var(--surface-muted)}
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
 #screen{zoom:var(--z);outline:0;margin:0 auto;width:var(--wide)}
 #screen>div{position:relative;width:100%;height:max(var(--h),var(--vh))}
 
@@ -25,28 +27,50 @@ body.clean .bar{display:none}
 [data-n="Main"]>[data-n="Breadcrumb"]~[data-n="Header"]{top:calc(var(--top) + 52px)}
 [data-n="Main"]>[data-n="Stages"],[data-n="Main"]>[data-n="Tabs"]{top:calc(var(--top) + 105px)}
 [data-n="Main"]>[data-n="Footer"],[data-c="Decision footer"]{position:sticky;bottom:0;z-index:2;background:var(--surface-default)}
-.sheet #screen>div{height:var(--vh)}
 [data-n="Overlay"],[data-n="Sheet"]{position:fixed!important;top:var(--top)!important;height:var(--vh)!important;z-index:3}
 [data-n="Overlay"]{left:0!important;right:0;width:auto!important}
 [data-n="Sheet"]{left:auto!important;right:0}
 [data-n="Sheet"]>div:nth-child(2){overflow-y:auto!important}
 .dock{flex:none;align-self:stretch;display:flex;flex-direction:column;padding:16px;background:var(--surface-default);border-top:1px solid var(--border-default)}
 
+.in{animation:slide .22s cubic-bezier(.2,.8,.3,1)}
+.out{animation:leave .16s ease-in forwards;pointer-events:none}
+[data-n="Overlay"].in{animation-name:fade}
+[data-n="Overlay"].out{animation-name:lift}
+@keyframes slide{from{transform:translateX(100%)}}
+@keyframes leave{to{transform:translateX(100%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes lift{to{opacity:0}}
+
+/* Rows that open in place: the page grows with them */
+.grow #screen>div{height:auto;min-height:max(var(--h),var(--vh))}
+.grow [data-n="Main"]{height:auto!important;align-self:stretch!important}
+.grow [data-n="Main"]>[data-n="Body"]{flex:1 0 auto!important}
+.drawer{flex:none;align-self:stretch;display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s ease}
+.drawer.shut{grid-template-rows:0fr}
+.drawer>div{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.drawer.shut>div{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.in,.out,.drawer{animation:none;transition:none}}
+
 /* Phone screens and the email stand on their own */
 .phone #screen{margin:32px auto;border-radius:24px;box-shadow:0 0 0 1px var(--border-default),0 10px 15px -3px var(--shadow-strong);overflow:hidden}
-.phone #screen>div,.mail #screen>div,.board #screen>div{height:auto;min-height:var(--h)}
+.phone #screen>div,.mail #screen>div{height:auto;min-height:var(--h)}
 @media (max-width:480px){.phone #screen{margin:0 auto;border-radius:0;box-shadow:none}}
 
 /* Links and controls */
-[data-go]{scroll-margin:170px 0 90px}
 [data-go],[role=checkbox],[role=switch],[role=radio]{cursor:pointer}
 [data-go]:focus-visible,[role]:focus-visible,.field:focus-visible{outline:2px solid var(--info-content);outline-offset:2px}
 [data-c="Input"]:focus-within{border-color:var(--border-strong)!important}
 .field:focus-visible{outline:0}
+[aria-disabled=true]{cursor:default!important}
+[data-c="Button"][data-go][aria-disabled=true]{opacity:.5}
+[contenteditable=true]{outline:0;cursor:text}
+[data-c="Email card"]:focus-within{border-color:var(--border-strong)!important}
 [data-c="Button"][data-go]:hover{filter:brightness(.96)}
 [data-c="Button"][data-v*="Primary"][data-go]:hover{filter:none;opacity:.88}
 [data-c="Queue item"][data-go]:hover,[data-c="Run row"][data-go]:hover,[data-c="Brief row"][data-go]:hover,[data-c="Plan row"][data-go]:hover,[data-c="Template card"][data-go]:hover{background:var(--surface-subtle)}
-.show [data-go]{outline:2px solid var(--info-content);outline-offset:2px;border-radius:6px}
+[data-c="Queue item"][aria-current]:hover{background:var(--surface-muted)}
+.show [data-go]:not([aria-disabled=true]){outline:2px solid var(--info-content);outline-offset:2px;border-radius:6px}
 
 .field{appearance:none;border:0;padding:0;margin:0;background:none;height:20px;flex:1 1 0!important;min-width:0;color:var(--content-primary)!important}
 .field::placeholder{color:var(--content-muted);opacity:1}

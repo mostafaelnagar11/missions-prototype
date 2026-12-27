@@ -6,11 +6,12 @@ Open `index.html` in a browser. Nothing to install.
 
 ## Moving around
 
-- Click through the screens as Dana would. A click that leads nowhere outlines what does.
+- Click through as Dana would. Rows open in place, panels slide over the page, and the queue and the go-live check update as she decides.
+- Only what the Figma file shows is built. A click that leads nowhere outlines what works.
 - **Skip ahead**, in the top bar, moves on where only time passes.
-- The menu in the top bar opens any of the 35 screens. `←` and `→` step through them.
+- The menu in the top bar opens any screen or state. `←` and `→` step through them.
 - `H` hides the top bar.
-- Every screen has its own link, for example `index.html#4.3`.
+- Each has its own link, for example `index.html#4.3`.
 
 ## Files
 
@@ -21,6 +22,7 @@ Open `index.html` in a browser. Nothing to install.
 | `css/screens.css` | Styles for the screens |
 | `css/app.css` | Top bar, scaling and on/off states |
 | `js/links.js` | Where each control leads |
-| `js/app.js` | Behaviour |
+| `js/pages.js` | The pages that change in place: brief, go-live check, queue, results |
+| `js/app.js` | Moving around, panels and shared controls |
 
 Fonts: Inter, Geist and Geist Mono, under the SIL Open Font License.
