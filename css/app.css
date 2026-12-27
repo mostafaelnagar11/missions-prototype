@@ -1,0 +1,69 @@
+/* The prototype around the screens: top bar, scaling, what stays in view, on/off states */
+:root{--bar:40px;--top:40px;--vh:860px;--wide:1440px;--z:1}
+body{background:var(--surface-default);padding-top:var(--bar)}
+body.board,body.mail{background:var(--surface-muted)}
+#screen{zoom:var(--z);outline:0;margin:0 auto;width:var(--wide)}
+#screen>div{position:relative;width:100%;height:max(var(--h),var(--vh))}
+
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:10;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--gray-950);color:var(--gray-50);font:500 13px/20px var(--font-inter)}
+.bar button,.bar select{appearance:none;height:28px;border:0;border-radius:6px;padding:0 10px;background:var(--gray-800);color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+.bar button:hover,.bar select:hover{background:var(--gray-700)}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar select{max-width:min(44vw,360px);text-overflow:ellipsis}
+.bar .step{width:28px;padding:0;font-size:16px}
+.bar .later{margin-left:auto;background:var(--gray-50);color:var(--gray-950)}
+.bar .later:hover{background:var(--gray-200)}
+.bar .later[hidden]+.restart{margin-left:auto}
+.bar :focus-visible{outline:2px solid var(--gray-50);outline-offset:2px}
+body.clean{--bar:0px}
+body.clean .bar{display:none}
+
+/* What stays in view while a tall screen scrolls */
+[data-n="Sidebar"],[data-n="Details"]{position:sticky;top:var(--top);height:var(--vh);align-self:flex-start!important;overflow:hidden!important}
+[data-n="Details"],[data-n="Navigation:margin"]{overflow:hidden auto!important;scrollbar-width:none}
+[data-n="Main"]>[data-n="Breadcrumb"],[data-n="Main"]>[data-n="Header"],[data-n="Main"]>[data-n="Stages"],[data-n="Main"]>[data-n="Tabs"]{position:sticky;top:var(--top);z-index:2;background:var(--surface-default)}
+[data-n="Main"]>[data-n="Breadcrumb"]~[data-n="Header"]{top:calc(var(--top) + 52px)}
+[data-n="Main"]>[data-n="Stages"],[data-n="Main"]>[data-n="Tabs"]{top:calc(var(--top) + 105px)}
+[data-n="Main"]>[data-n="Footer"],[data-c="Decision footer"]{position:sticky;bottom:0;z-index:2;background:var(--surface-default)}
+.sheet #screen>div{height:var(--vh)}
+[data-n="Overlay"],[data-n="Sheet"]{position:fixed!important;top:var(--top)!important;height:var(--vh)!important;z-index:3}
+[data-n="Overlay"]{left:0!important;right:0;width:auto!important}
+[data-n="Sheet"]{left:auto!important;right:0}
+[data-n="Sheet"]>div:nth-child(2){overflow-y:auto!important}
+
+/* Phone screens and the email stand on their own */
+.phone #screen{margin:32px auto;border-radius:24px;box-shadow:0 0 0 1px var(--border-default),0 10px 15px -3px var(--shadow-strong);overflow:hidden}
+.phone #screen>div,.mail #screen>div,.board #screen>div{height:auto;min-height:var(--h)}
+@media (max-width:480px){.phone #screen{margin:0 auto;border-radius:0;box-shadow:none}}
+
+/* Links and controls */
+[data-go]{scroll-margin:170px 0 90px}
+[data-go],[role=checkbox],[role=switch],[role=radio]{cursor:pointer}
+[data-go]:focus-visible,[role]:focus-visible,.field:focus-visible{outline:2px solid var(--info-content);outline-offset:2px}
+[data-c="Input"]:focus-within{border-color:var(--border-strong)!important}
+.field:focus-visible{outline:0}
+[data-c="Button"][data-go]:hover{filter:brightness(.96)}
+[data-c="Button"][data-v*="Primary"][data-go]:hover{filter:none;opacity:.88}
+[data-c="Queue item"][data-go]:hover,[data-c="Run row"][data-go]:hover,[data-c="Brief row"][data-go]:hover,[data-c="Plan row"][data-go]:hover,[data-c="Template card"][data-go]:hover{background:var(--surface-subtle)}
+.show [data-go]{outline:2px solid var(--info-content);outline-offset:2px;border-radius:6px}
+
+.field{appearance:none;border:0;padding:0;margin:0;background:none;height:20px;flex:1 1 0!important;min-width:0;color:var(--content-primary)!important}
+.field::placeholder{color:var(--content-muted);opacity:1}
+
+[data-c="Checkbox"] svg{visibility:hidden}
+[data-c="Checkbox"][aria-checked=true] svg,[aria-checked=true] [data-c="Checkbox"] svg,[data-c="Checkbox"][data-v*="Always"] svg{visibility:visible}
+[data-c="Checkbox"][aria-checked=true],[aria-checked=true] [data-c="Checkbox"]{background:var(--surface-inverse);border:0}
+[data-c="Checkbox"][aria-checked=false],[aria-checked=false] [data-c="Checkbox"]{background:var(--surface-default);border:1px solid var(--border-control)}
+[data-c="Switch"][role]{background:var(--success-solid);justify-content:flex-end}
+[data-c="Switch"][role][aria-checked=false]{background:var(--surface-track);justify-content:flex-start}
+.knob{width:16px;height:16px;border-radius:50%;background:var(--surface-default)}
+[data-c="Choice card"][aria-checked=true]{background:var(--surface-subtle);border-color:var(--border-strong)}
+[data-c="Choice card"][aria-checked=false]{background:var(--surface-default);border-color:var(--border-default)}
+[data-c="Choice card"][aria-checked=true] [data-n="Dot"]{border:5px solid var(--border-strong)}
+[data-c="Choice card"][aria-checked=false] [data-n="Dot"]{border:1px solid var(--border-control)}
+[data-c="Option"][aria-checked=true]{background:var(--surface-muted)}
+[data-c="Option"][aria-checked=false]{background:none}
+[data-c="Option"][aria-checked=true]>div:first-child{background:var(--surface-inverse);border:0}
+[data-c="Option"][aria-checked=false]>div:first-child{background:var(--surface-default);border:1px solid var(--border-default)}
+[data-c="Option"][aria-checked=true]>div:first-child>div{color:var(--content-white)}
+[data-c="Option"][aria-checked=false]>div:first-child>div{color:var(--content-muted)}
